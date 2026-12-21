@@ -1,0 +1,8 @@
+title: $:/plugins/rimir/md-bridge/icon
+type: image/svg+xml
+
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="48" height="48">
+  <rect x="6" y="28" width="116" height="72" rx="10" fill="none" stroke="#4a6fa5" stroke-width="6"/>
+  <path d="M22 84V44l14 16 14-16v40" fill="none" stroke="#4a6fa5" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M84 44v34m-13-13 13 13 13-13" fill="none" stroke="#4a6fa5" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/>
+</svg>

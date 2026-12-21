@@ -1,0 +1,17 @@
+{
+    "title": "$:/plugins/rimir/md-bridge",
+    "description": "Markdown in and out of a wikitext wiki: copy tiddlers as markdown, paste markdown as wikitext",
+    "name": "md bridge",
+    "author": "rimir",
+    "version": "0.0.1",
+    "core-version": ">=5.3.0",
+    "plugin-type": "plugin",
+    "dependents": [
+        "$:/plugins/tiddlywiki/markdown"
+    ],
+    "soft-dependents": [
+        "$:/plugins/rimir/outline",
+        "$:/plugins/rimir/doc-template"
+    ],
+    "list": "readme documentation settings changelog license"
+}

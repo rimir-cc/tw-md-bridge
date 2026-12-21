@@ -1,0 +1,16 @@
+created: 20261202120000000
+modified: 20261202120000000
+rdt.hub-category: tools
+rdt.hub-category-name: Tools
+rdt.plugin-key: md-bridge
+rdt.plugin-name: md bridge
+rdt.plugin-subtitle: Markdown in and out of a wikitext wiki
+rdt.order: 3
+rdt.section: Architecture
+title: $:/plugins/rimir/md-bridge/doc/architecture
+type: text/vnd.tiddlywiki
+
+* `convert.js` (library): `fromMarkdown` walks the block and inline tokens of its own markdown-it instance (library of tiddlywiki/markdown, options `html: true`, independent of that plugin's settings). `toMarkdown` parses with TiddlyWiki's wikitext parser, expands the tree (wrappers to their content, transclusions to their target's tree, macro calls and template widgets dropped, a cycle guard on the transclusion path) and writes markdown from it. Diagram names come from the block type tiddlers (`$:/tags/rimir/outline/BlockType`, `behaviour: typed`): plain data shipped by graphviz/mermaid, so outline itself is not needed.
+* `filters.js`: the two operators.
+* `action-md-paste.js`: the clipboard read for the paste button; core's editor toolbar button runs it in `actions` and opens the dropdown in the same click, so a failed read simply leaves the dropdown open.
+* Outline uses `convert.js` when it is present (`outline-clipboard.js`); md-bridge knows nothing of outline.

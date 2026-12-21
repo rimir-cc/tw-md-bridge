@@ -1,0 +1,10 @@
+title: $:/plugins/rimir/md-bridge/ui/paste-button
+tags: $:/tags/EditorToolbar
+icon: $:/plugins/rimir/md-bridge/images/paste-markdown
+caption: Paste markdown
+description: Paste the clipboard's markdown as wikitext at the cursor
+condition: [<targetTiddler>!has[type]] [<targetTiddler>get[type]prefix[text/vnd.tiddlywiki]]
+button-classes: rr-mdb-paste
+dropdown: $:/plugins/rimir/md-bridge/ui/paste-dropdown
+actions: <$action-md-paste/>
+

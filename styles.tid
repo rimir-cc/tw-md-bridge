@@ -1,0 +1,21 @@
+title: $:/plugins/rimir/md-bridge/styles
+tags: $:/tags/Stylesheet
+
+.rr-mdb-paste-dropdown {
+	padding: 0.5em;
+	min-width: 22em;
+}
+
+.rr-mdb-paste-hint {
+	margin-bottom: 0.4em;
+	font-size: 0.85em;
+	color: <<colour muted-foreground>>;
+}
+
+.rr-mdb-paste-field {
+	display: block;
+	box-sizing: border-box;
+	width: 100%;
+	min-height: 8em;
+	margin-bottom: 0.4em;
+}

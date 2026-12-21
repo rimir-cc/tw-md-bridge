@@ -1,0 +1,13 @@
+title: $:/plugins/rimir/md-bridge/ui/paste-dropdown
+
+\whitespace trim
+\procedure md-insert()
+<$action-sendmessage $message="tm-edit-text-operation" $param="replace-selection" text={{{ [{$:/temp/rimir/md-bridge/paste}from-markdown[]] }}}/>
+<$action-deletetiddler $tiddler="$:/temp/rimir/md-bridge/paste"/>
+<$action-deletetiddler $tiddler=<<dropdown-state>>/>
+\end
+<div class="rr-mdb-paste-dropdown">
+<div class="rr-mdb-paste-hint">The clipboard could not be read: paste the markdown here (Ctrl-V).</div>
+<$edit-text tiddler="$:/temp/rimir/md-bridge/paste" tag="textarea" class="rr-mdb-paste-field" placeholder="Markdown" focus="yes"/>
+<$button actions=<<md-insert>> class="rr-mdb-paste-insert">Insert</$button>
+</div>

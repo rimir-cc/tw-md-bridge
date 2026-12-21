@@ -1,0 +1,5 @@
+title: $:/plugins/rimir/md-bridge/changelog
+type: text/vnd.tiddlywiki
+
+|!Version |!Date |!Changes |
+|0.0.1 |2026-12-02 |First version: wikitext ↔ markdown converter, `to-markdown` / `from-markdown` operators, Copy as markdown (view toolbar), Paste markdown (editor toolbar), used by outline's copy and Ctrl-Shift-V. |

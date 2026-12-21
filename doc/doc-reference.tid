@@ -1,0 +1,55 @@
+created: 20261202120000000
+modified: 20261202120000000
+rdt.hub-category: tools
+rdt.hub-category-name: Tools
+rdt.plugin-key: md-bridge
+rdt.plugin-name: md bridge
+rdt.plugin-subtitle: Markdown in and out of a wikitext wiki
+rdt.order: 2
+rdt.section: Reference
+title: $:/plugins/rimir/md-bridge/doc/reference
+type: text/vnd.tiddlywiki
+
+!! Filter operators
+
+|!Operator |!Input |!Output |
+|`[<text>to-markdown<title>]` |wikitext; the operand (optional) names the tiddler the text belongs to (context for transclusions and `{{!!field}}`) |markdown, one per input; on an error the input unchanged |
+|`[<text>from-markdown[]]` |markdown |wikitext, one per input |
+
+!! Wikitext → markdown
+
+|!Wikitext |!Markdown |
+|`!` … `!!!!!!` headings |`#` … `######` |
+|`*` / `#` lists, mixed nesting |`- ` / `1. `, indented by the parent's marker width |
+|`>` lines, `<<<` blocks |`> ` lines (`> >` nested) |
+|code blocks |fenced code with language |
+|`''b''` `//i//` `` `c` `` `~~s~~` |`**b**` `*i*` `` `c` `` `~~s~~` |
+|`__u__` `^^p^^` `,,d,,` |`<u>` `<sup>` `<sub>` |
+|internal links |their text |
+|external links |`[text](url)`, a bare URL as it is |
+|tables |pipe tables, the first row as header |
+|`{{Title}}` of wikitext |the content, converted (cycles and depths over 10: the title) |
+|`{{Title}}` of a diagram, `$$$type` blocks |fenced code named after the block type (`graphviz`, `mermaid`), in a list item under the item |
+|macro calls, `$list`, `$button`, actions |left out |
+|`$set`, `$let`, `$vars`, `$tiddler`, `$reveal`, `$link`, `div`, `span` |their content |
+
+!! Markdown → wikitext
+
+|!Markdown |!Wikitext |
+|ATX and setext headings |`!` … |
+|`-`/`*`/`+` and `1.` lists |`*` / `#` marker runs |
+|task items `- [ ] x` / `- [x] x` |`* ☐ x` / `* ☑ x` |
+|blockquotes |`>` lines (`>>` nested) |
+|fenced code |code block; a fence named after a diagram type becomes a `$$$<content-type>` block |
+|emphasis, code, strikethrough |wikitext formatting |
+|`[text](url)`, `[text](#Title)` |`[[text|url]]`, `[[text|Title]]` |
+|`![alt](url)` |`[img[alt|url]]` |
+|tables |wikitext tables, header cells `!` |
+|HTML, anything unknown |as written |
+
+Text that would be wikitext markup by accident (`''`, `//`, `{{`, `[[`, `--`, a block marker at a line start, CamelCase) is escaped with entities or `~`, so it shows as written. Code blocks inside list items end the list there.
+
+!! UI tiddlers
+
+* `$:/plugins/rimir/md-bridge/ui/copy-button` (`$:/tags/ViewToolbar`), `ui/paste-button` (`$:/tags/EditorToolbar`, wikitext editors), `ui/paste-dropdown` (fallback field, temp tiddler `$:/temp/rimir/md-bridge/paste`).
+* `<$action-md-paste/>`: reads the clipboard, converts, inserts with `replace-selection` and closes the dropdown named by `dropdown-state`.

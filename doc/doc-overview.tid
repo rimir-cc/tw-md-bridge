@@ -1,0 +1,20 @@
+created: 20261202120000000
+modified: 20261202120000000
+rdt.hub-category: tools
+rdt.hub-category-name: Tools
+rdt.plugin-key: md-bridge
+rdt.plugin-name: md bridge
+rdt.plugin-subtitle: Markdown in and out of a wikitext wiki
+rdt.order: 1
+rdt.section: Overview
+title: $:/plugins/rimir/md-bridge/doc/overview
+type: text/vnd.tiddlywiki
+
+Notes stay wikitext; markdown is converted at the edges. Content you hand to an LLM chat or a colleague goes out as markdown, an answer you bring back comes in as wikitext.
+
+* ''Copy as markdown'' (view toolbar, also under "more"): the whole tiddler as markdown. Transcluded tiddlers are inlined, diagrams (graphviz, mermaid) go out as fenced code blocks of their source, macro and widget calls are left out, internal links become their text. A markdown tiddler is copied as it is.
+* ''Paste markdown'' (editor toolbar): the clipboard's markdown converted to wikitext at the cursor. If the browser does not let the wiki read the clipboard, the button's dropdown stays open with a field: paste there (Ctrl-V) and click Insert.
+* ''Outline'': with rimir/outline, Ctrl-C in outline mode puts markdown into the plain text of the clipboard (setting "Plain text on copy" in outline's settings), and Ctrl-Shift-V pastes markdown after the selected block.
+* ''Filter operators'' `to-markdown` and `from-markdown` for buttons and templates of your own.
+
+Requires the tiddlywiki/markdown plugin (its markdown parser); its rendering settings do not matter.

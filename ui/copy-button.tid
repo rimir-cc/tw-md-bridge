@@ -1,0 +1,22 @@
+title: $:/plugins/rimir/md-bridge/ui/copy-button
+tags: $:/tags/ViewToolbar
+caption: {{$:/plugins/rimir/md-bridge/images/copy-markdown}} copy as markdown
+description: Copy this tiddler as markdown (transclusions inlined, diagrams as fenced code)
+
+\whitespace trim
+\function md.type() [<currentTiddler>get[type]else[text/vnd.tiddlywiki]]
+\procedure md-copy()
+<$let md-out={{{ [md.type[]match[text/vnd.tiddlywiki]then<currentTiddler>get[text]to-markdown<currentTiddler>] :else[<currentTiddler>get[text]] }}}>
+<$action-sendmessage $message="tm-copy-to-clipboard" $param=<<md-out>>/>
+</$let>
+\end
+<%if [md.type[]match[text/vnd.tiddlywiki]] [md.type[]match[text/x-markdown]] [md.type[]match[text/markdown]] [md.type[]match[text/x-frontmattered-markdown]] %>
+<$button actions=<<md-copy>> tooltip="Copy as markdown" aria-label="copy as markdown" class={{{ [<tv-config-toolbar-class>addsuffix[ rr-mdb-copy]] }}}>
+<%if [<tv-config-toolbar-icons>match[yes]] %>
+{{$:/plugins/rimir/md-bridge/images/copy-markdown}}
+<%endif%>
+<%if [<tv-config-toolbar-text>match[yes]] %>
+<span class="tc-btn-text"><$text text="copy as markdown"/></span>
+<%endif%>
+</$button>
+<%endif%>

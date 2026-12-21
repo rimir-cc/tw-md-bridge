@@ -1,0 +1,11 @@
+title: $:/plugins/rimir/md-bridge/settings
+type: text/vnd.tiddlywiki
+
+! Settings
+
+md-bridge has no settings of its own. Its two buttons are switched on and off like other toolbar buttons:
+
+* ''Copy as markdown'' — ControlPanel > Appearance > Toolbars > View Toolbar
+* ''Paste markdown'' — ControlPanel > Appearance > Toolbars > Editor Toolbar
+
+With rimir/outline, outline's settings have a row "Plain text on copy" (markdown or wikitext).
