@@ -2,4 +2,5 @@ title: $:/plugins/rimir/md-bridge/changelog
 type: text/vnd.tiddlywiki
 
 |!Version |!Date |!Changes |
+|0.0.2 |2026-12-22 |Fix: pasting a markdown table turned the `|` of links (and of inline code) in its cells into `&#124;`, so `[[caption|url]]` became a missing tiddler link; now only a `|` in plain cell text is escaped. |
 |0.0.1 |2026-12-02 |First version: wikitext ↔ markdown converter, `to-markdown` / `from-markdown` operators, Copy as markdown (view toolbar), Paste markdown (editor toolbar), used by outline's copy and Ctrl-Shift-V. |

@@ -56,6 +56,15 @@ describe("md-bridge fromMarkdown blocks", function() {
 		expect(md("| h1 | h2 |\n|---|---|\n| a | b |")).toBe("|!h1 |!h2 |\n|a |b |");
 		expect(md("<div>raw</div>")).toBe("<div>raw</div>");
 	});
+
+	it("keeps links and code in table cells intact; only a | in plain cell text is escaped", function() {
+		var wikitext = md("| Hotel | Note |\n|---|---|\n| [Puri](https://x.org/a?b=1&c=2) | a \\| b `c\\|d` |");
+		expect(wikitext).toBe("|!Hotel |!Note |\n|[[Puri|https://x.org/a?b=1&c=2]] |a &#124; b `c|d` |");
+		// It renders as a two-column row with a real link
+		var html = $tw.wiki.renderText("text/html", "text/vnd.tiddlywiki", wikitext);
+		expect(html).toContain("<a class=\"tc-tiddlylink-external\" href=\"https://x.org/a?b=1&amp;c=2\"");
+		expect((html.match(/<td\b/g) || []).length).toBe(2);
+	});
 });
 
 describe("md-bridge fromMarkdown inline", function() {

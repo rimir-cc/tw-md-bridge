@@ -205,7 +205,7 @@ function walkTable(tokens, open, close, ctx) {
 		} else if(t.type === "tr_close") {
 			rows.push("|" + row.join("|") + "|");
 		} else if(t.type === "th_open" || t.type === "td_open") {
-			row.push((t.type === "th_open" ? "!" : "") + ctx.inline(tokens[i + 1], true).replace(/\|/g, "&#124;") + " ");
+			row.push((t.type === "th_open" ? "!" : "") + ctx.inline(tokens[i + 1], true, true) + " ");
 			i = closingIndex(tokens, i);
 		}
 	}
@@ -255,15 +255,16 @@ function plainText(tokens, from, to) {
 }
 
 // Inline tokens as wikitext; oneLine: soft line breaks as spaces (a list item, heading, cell or quote line ends at a
-// line break in wikitext)
-function walkInline(tokens, oneLine) {
+// line break in wikitext); cell: in a table cell, where a | in plain text would end the cell (a | inside a link, code or
+// HTML does not: those parse before the cell's end is looked for)
+function walkInline(tokens, oneLine, cell) {
 	var out = "";
 	for(var i = 0; i < tokens.length; i++) {
 		var t = tokens[i];
 		if(INLINE_MARKS[t.type]) {
 			out += INLINE_MARKS[t.type];
 		} else if(t.type === "text" || t.type === "text_special") {
-			out += escapeText(t.content);
+			out += cell ? escapeText(t.content).replace(/\|/g, "&#124;") : escapeText(t.content);
 		} else if(t.type === "softbreak") {
 			out += oneLine ? " " : "\n";
 		} else if(t.type === "hardbreak") {
@@ -287,8 +288,8 @@ function walkInline(tokens, oneLine) {
 			} else if(hasMarkup(inner) || /\||\]\]/.test(caption)) {
 				// A [[caption|target]] caption is not parsed: a caption with markup becomes an HTML link
 				out += href.charAt(0) === "#" ?
-					"<$link to=\"" + safeDecode(href.substring(1)).replace(/"/g, "&quot;") + "\">" + walkInline(inner, oneLine) + "</$link>" :
-					"<a href=\"" + href.replace(/"/g, "&quot;") + "\">" + walkInline(inner, oneLine) + "</a>";
+					"<$link to=\"" + safeDecode(href.substring(1)).replace(/"/g, "&quot;") + "\">" + walkInline(inner, oneLine, cell) + "</$link>" :
+					"<a href=\"" + href.replace(/"/g, "&quot;") + "\">" + walkInline(inner, oneLine, cell) + "</a>";
 			} else {
 				out += "[[" + caption + "|" + (href.charAt(0) === "#" ? safeDecode(href.substring(1)) : href) + "]]";
 			}
@@ -314,8 +315,8 @@ function safeDecode(text) {
 }
 
 // Inline content of an inline token as wikitext
-function inlineText(token, oneLine) {
-	return token && token.type === "inline" ? walkInline(token.children || [], oneLine) : "";
+function inlineText(token, oneLine, cell) {
+	return token && token.type === "inline" ? walkInline(token.children || [], oneLine, cell) : "";
 }
 
 exports.fromMarkdown = function(wiki, text) {

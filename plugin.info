@@ -3,7 +3,7 @@
     "description": "Markdown in and out of a wikitext wiki: copy tiddlers as markdown, paste markdown as wikitext",
     "name": "md bridge",
     "author": "rimir",
-    "version": "0.0.1",
+    "version": "0.0.2",
     "core-version": ">=5.3.0",
     "plugin-type": "plugin",
     "dependents": [
